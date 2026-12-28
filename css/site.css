@@ -1,0 +1,69 @@
+:root {
+	--text: #1a1a1a;
+	--muted: #595959;
+	--line: #e5e5e5;
+	--accent: #0f766e;
+}
+* { box-sizing: border-box; }
+body {
+	margin: 0;
+	background: #fff;
+	color: var(--text);
+	font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+header, main {
+	max-width: 1120px;
+	margin: 0 auto;
+	padding: 0 24px;
+}
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; padding-top: 32px; }
+.brand { color: var(--text); font-weight: 700; }
+main { padding-top: 32px; padding-bottom: 96px; }
+.home header { padding-top: 64px; }
+.home main { padding-top: 48px; }
+
+h1, h2, h3 { line-height: 1.25; margin: 0; }
+h1 { font-size: 2.25rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.375rem; }
+h3 { font-size: 1.0625rem; margin-top: 32px; }
+section { margin-bottom: 48px; }
+
+a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+ul { list-style: none; margin: 12px 0 0; padding: 0; }
+ol { margin: 12px 0 0; padding-left: 24px; }
+li { padding: 4px 0; }
+.empty { margin: 8px 0 0; color: var(--muted); }
+
+/* Subpages: links flow into as many columns as fit */
+body:not(.home) main { columns: 3 280px; column-gap: 48px; }
+.breadcrumb, main > h1 { column-span: all; }
+.breadcrumb { margin-bottom: 12px; color: var(--muted); font-size: 1rem; }
+main > h1 { margin-bottom: 40px; }
+h2, h3 { break-after: avoid; }
+main ul, main ol, li { break-inside: avoid; }
+
+/* Homepage */
+.layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 240px;
+	gap: 64px;
+}
+.menu {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+	gap: 56px 48px;
+	align-content: start;
+}
+.menu section { margin: 0; }
+.menu li { padding: 8px 0; }
+.menu a { font-weight: 600; }
+.menu span { display: block; color: var(--muted); font-size: 1rem; line-height: 1.4; }
+aside { padding-left: 32px; border-left: 1px solid var(--line); }
+aside section { margin: 0 0 56px; }
+@media (max-width: 800px) {
+	.layout { grid-template-columns: minmax(0, 1fr); }
+	aside { padding: 48px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+}
